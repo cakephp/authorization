@@ -78,6 +78,13 @@ class AuthorizationMiddleware implements MiddlewareInterface
     protected ?ContainerInterface $container = null;
 
     /**
+     * The container instance from the application
+     *
+     * @var \Cake\Core\ContainerInterface|null
+     */
+    protected $container;
+
+    /**
      * Constructor.
      *
      * @param \Authorization\AuthorizationServiceInterface|\Authorization\AuthorizationServiceProviderInterface $subject Authorization service or provider instance.
@@ -88,7 +95,7 @@ class AuthorizationMiddleware implements MiddlewareInterface
     public function __construct(
         AuthorizationServiceInterface|AuthorizationServiceProviderInterface $subject,
         array $config = [],
-        ?ContainerInterface $container = null,
+        ?ContainerInterface $container = null
     ) {
         $this->_defaultConfig['identityDecorator'] ??= interface_exists(AuthenIdentityInterface::class)
             ? Identity::class
