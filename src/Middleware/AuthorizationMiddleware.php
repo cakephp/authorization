@@ -116,7 +116,7 @@ class AuthorizationMiddleware implements MiddlewareInterface
         if ($this->subject instanceof ContainerApplicationInterface) {
             $container = $this->subject->getContainer();
             $container->add(AuthorizationService::class, $service);
-        } elseif ($this->container) {
+        } elseif ($this->container instanceof ContainerInterface) {
             $this->container->add(AuthorizationService::class, $service);
         }
 
